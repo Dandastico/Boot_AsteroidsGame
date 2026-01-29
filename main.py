@@ -20,7 +20,7 @@ def main():
         pygame.display.flip()
         # pausar o jogo cada 1/60 de segundo
         dt = clock.tick(60) / 1000
-        print(dt)
+        
 
 if __name__ == "__main__":
     main()
