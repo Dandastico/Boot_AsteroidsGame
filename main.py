@@ -20,6 +20,7 @@ def main():
                 return
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
         # pausar o jogo cada 1/60 de segundo, SCREEN_HEIGHT / 2)
         
