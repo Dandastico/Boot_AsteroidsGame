@@ -10,6 +10,14 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
+
+    # criação de grupos de objetos
+    updatable = pygame.sprite.Group() # objetos que podem ser atualizados
+    drawable = pygame.sprite.Group() # objetos que podem ser desenhados
+
+    # adiciono a classe Player para pertencer aos dois grupos
+    Player.containers = (updatable, drawable)
+    
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
@@ -19,11 +27,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        updatable.update(dt) # tudo que está no grupo será atualizado com esse parâmetro
+        
+        for obj in drawable:
+            obj.draw(screen)
+
         pygame.display.flip()
         # pausar o jogo cada 1/60 de segundo, SCREEN_HEIGHT / 2)
-        
         dt = clock.tick(60) / 1000
         
 
