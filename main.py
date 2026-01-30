@@ -1,7 +1,11 @@
+import sys
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state  
+from logger import log_state, log_event
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+
 
 def main():
     pygame.init()
@@ -14,10 +18,18 @@ def main():
     # criação de grupos de objetos
     updatable = pygame.sprite.Group() # objetos que podem ser atualizados
     drawable = pygame.sprite.Group() # objetos que podem ser desenhados
+    asteroids = pygame.sprite.Group()
 
     # adiciono a classe Player para pertencer aos dois grupos
     Player.containers = (updatable, drawable)
     
+    # adicione a classe Asteroid em 3 grupos
+    Asteroid.containers = (asteroids, updatable, drawable)
+
+    # AsteroidField é apenas updatable
+    AsteroidField.containers = (updatable,)
+
+    asteroidfield = AsteroidField()
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
@@ -29,6 +41,13 @@ def main():
         screen.fill("black")
         updatable.update(dt) # tudo que está no grupo será atualizado com esse parâmetro
         
+        # checa se a nave bateu no asteroid
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         for obj in drawable:
             obj.draw(screen)
 
